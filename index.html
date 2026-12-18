@@ -1,5 +1,78 @@
-<html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gil Voremberg | WolfTrot007</title>
+  <link rel="icon" href="images/wolf.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="top">
+    <a class="brand" href="index.html">
+      <img src="images/wolf.svg" width="36" height="36" alt="">WolfTrot007
+    </a>
+    <nav aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="linux-gaming.html">Reading</a>
+      <a href="https://github.com/WolfTrot007">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-<title>Hello Website<title/>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="label">Linux &nbsp; / &nbsp; Gaming &nbsp; / &nbsp; Systems</p>
+        <h1>Gil Voremberg<span>.</span></h1>
+        	<p>Hello, I am currently a student at Rowan University for Computer Science. I have a few hobbies being running, walking, hiking, video games, and anime.
+			I want to keep this up to date with any projects, Internships/jobs, or anything else that I am doing. Whoever is reading this I hope you have a good day.
+			</p>
+      </div>
 
-<html/>
+      <label class="scene">
+        <input type="checkbox" aria-label="Show the wolf at dusk instead of night">
+        <img src="images/night.png" width="320" height="174" alt="A pixel wolf above a lake in the mountains">
+        <img class="dusk" src="images/dusk.png" width="320" height="174" alt="">
+        <span aria-hidden="true">Change sky</span>
+      </label>
+    </div>
+
+    <section id="current_work">
+      <h2>Work &amp; writing</h2>
+
+      <!-- Copy one whole entry for each project. Add a paragraph about a real decision. -->
+      <div class="entry">
+        <p class="label">Rust</p>
+        <div>
+          <h3><a href="https://github.com/WolfTrot007/Rust/blob/main/day1/src/main.rs">High or Low <span aria-hidden="true">↗</span></a></h3>
+          <p>Day 1–2: reading a guess from the terminal.</p>
+          <details>
+            <summary>Show Rust snippet</summary>
+            <pre><code>let mut guess : String = String::new();
+
+io::stdin()
+    .read_line(&amp;mut guess)
+    .expect("Failed to read line.");
+guess.pop();</code></pre>
+          </details>
+        </div>
+      </div>
+
+      <div class="entry">
+        <p class="label">Reading list</p>
+        <div>
+          <h3><a href="linux-gaming.html">The future of gaming on Linux <span aria-hidden="true">→</span></a></h3>
+          <p>Proton, anti-cheat and what happens between frames.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Gil Voremberg</small>
+    <!-- Add a mailto link here only if you want that address public. -->
+    <a href="#top">Back To Top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
+

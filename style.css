@@ -1,0 +1,148 @@
+/* Both pages use these colors. Try changing --gold first. */
+:root {
+  --night: #0c1621;
+  --paper: #faf4df;
+  --text: #c1ced9;
+  --gold: #ffb957;
+  --mist: #93d6ce;
+  --line: #2b3c49;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  width: min(88%, 68rem);
+  margin: auto;
+  background: var(--night);
+  color: var(--text);
+  font: 1.05rem/1.6 var(--mono);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--paper);
+  font-family: Georgia, 'Liberation Serif', serif;
+  font-weight: normal;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.045em; margin: .2em 0; }
+h2 { font-size: 2rem; padding-bottom: 1rem; }
+h3 { font-size: 1.65rem; }
+p { margin: .4rem 0 0; }
+span, a[aria-current] { color: var(--gold); }
+a { color: inherit; text-decoration: none; }
+a:hover, summary:hover { color: var(--gold); text-decoration: underline; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* The name and navigation sit on opposite sides of the header. */
+header, nav, footer, .brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+header { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+nav { gap: clamp(1rem, 3vw, 2.4rem); }
+nav a, footer a, .brand { padding: .65rem 0; }
+nav, footer { font-size: .95rem; }
+.brand { gap: .7rem; color: var(--paper); font: bold 1.05rem var(--mono); }
+footer { border-top: 1px solid var(--line); padding: 1.25rem 0; }
+footer a { color: var(--mist); }
+small { font-size: inherit; }
+
+.label {
+  font: bold .78rem/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--mist);
+}
+
+/* Home: text on the left, pixel art on the right. */
+.intro {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  margin: 2rem 0 2.75rem;
+}
+
+.scene { position: relative; cursor: pointer; }
+.scene img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.scene input, .scene .dusk { position: absolute; inset: 0; opacity: 0; }
+.scene input:checked ~ .dusk { opacity: 1; }
+.scene input:focus-visible + img { outline: 2px solid var(--gold); }
+.scene span { position: absolute; right: 0; bottom: 0; font: .8rem var(--mono); }
+.scene span::before { content: '☼ '; font-size: 1.2rem; }
+.scene input:checked ~ span::before { content: '☾ '; }
+.scene:hover span { text-decoration: underline; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+summary { cursor: pointer; color: var(--mist); width: fit-content; font: .9rem/2.8rem var(--mono); }
+pre { background: #132332; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+
+/* Reading: keep long paragraphs narrower than the home page. */
+.paper { max-width: 46rem; margin: 4rem auto; }
+.paper h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.paper h2 { margin-top: 2.5rem; }
+.paper > p:not(.label) { font: 1.3rem/1.7 Georgia, 'Liberation Serif', serif; margin: 1em 0; }
+
+.paper p a { 
+	color: inherit; 
+	text-decoration: underline; 
+	text-underline-offset: 0.3rem;
+	text-decoration-thickness: 1px;
+}
+
+ol { padding: 0; margin: 0; list-style: decimal-leading-zero inside; }
+li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+li::marker { font: .9rem var(--mono); color: var(--gold); }
+li .label { display: inline; }
+li h3 { margin: .6rem 0; font-size: 1.5rem; }
+li:target { background: #132332; }
+
+article {
+	border-top: 1px solid var(--line);
+	padding: 1.5rem 0;
+}
+
+article h3 {
+	color: var(--mist);
+}
+
+/*
+#rust h3 {
+	color: var(--gold);
+}
+*/
+article p {
+	padding-left: 1rem;
+}
+
+.work section > h2 {
+	color: var(--gold);
+}
+
+
+/* Phones: stack the same HTML instead of making a second layout in HTML. */
+@media (max-width: 49rem) {
+  .intro, .entry { grid-template-columns: 100%; gap: .7rem; }
+  .intro { margin: 2.6rem 0 2rem; }
+  h1 { font-size: clamp(2.35rem, 11vw, 4.5rem); }
+  .scene { width: min(100%, 30rem); justify-self: center; }
+  .paper { margin: 2.7rem auto; }
+  .entry { padding: 1.1rem 0; }
+}
+
+@media (max-width: 32rem) {
+  header { padding: .5rem 0 0; }
+  nav { width: 100%; }
+  .label { font-size: .72rem; letter-spacing: .05em; }
+  footer { font-size: .85rem; }
+}
